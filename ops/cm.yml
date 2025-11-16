@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+data:
+  databaseurl: "mysql://ecom-db:3306/shop"
+  port: "3000"

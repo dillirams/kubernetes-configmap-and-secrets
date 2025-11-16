@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-backend
+  template:
+    metadata:
+      labels:
+        app: config-backend
+    spec:
+      containers:
+      - name: config-backend
+        image: dillax/configmap:1
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - name: env-file
+          readOnly: true
+          mountPath: "/app/secret-volume"
+      volumes:
+         - name: env-file
+           secret:
+            secretName: config-secret
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: config-backend
+spec:
+  type: NodePort
+  selector:
+    app: config-backend
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30007
